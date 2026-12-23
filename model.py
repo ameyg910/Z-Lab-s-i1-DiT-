@@ -1,4 +1,4 @@
-from __future___ import annotations 
+from __future__ import annotations 
 import dataclasses 
 import math 
 import torch 
@@ -13,7 +13,7 @@ class I1Config:
     image_resolution: int = 256 
     vae_downsample: int = 8
     in_channels: int = 32 
-    path_size: int = 2
+    patch_size: int = 2
     hidden_size: int = 512 
     depth: int = 13 
     num_heads: int = 8 
@@ -31,7 +31,7 @@ class I1Config:
 
     @property
     def grid(self) -> int: 
-        return self.latent_size // self.path_size
+        return self.latent_size // self.patch_size
 
 PRESETS = {
     "mini" : dict(depth=13, hidden_size=512, num_heads=8), 

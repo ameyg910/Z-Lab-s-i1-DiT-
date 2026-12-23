@@ -6,7 +6,9 @@ import struct
 import tempfile
 
 from huggingface_hub import HfApi, hf_hub_download
-from PIL import Image
+from PIL import Image, PngImagePlugin
+
+PngImagePlugin.MAX_TEXT_CHUNK = 64 * 1024 * 1024
 
 SOURCES = { 
     "imagenet22k": "i1-datasets/i1-imagenet22k-512-resolution-1m-tfrecord",
@@ -117,7 +119,10 @@ def main():
                     caps = [c.decode("utf-8", "ignore") for c in ex.get("caption", []) if c.strip()]
                     if not ex.get("image") or not caps:
                         continue
-                    img = Image.open(io.BytesIO(ex["image"][0])).convert("RGB")
+                    try:
+                        img = Image.open(io.BytesIO(ex["image"][0])).convert("RGB")
+                    except Exception:
+                        continue
                     w, h = img.size                  
                     m = min(w, h)
                     img = img.crop(((w - m) // 2, (h - m) // 2, (w + m) // 2, (h + m) // 2))
